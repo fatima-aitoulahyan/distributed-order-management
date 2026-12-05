@@ -8,4 +8,6 @@ import lombok.Getter;
 public class AddCategoryRequestDTO {
     private String name;
     private String description;
+
+
 }

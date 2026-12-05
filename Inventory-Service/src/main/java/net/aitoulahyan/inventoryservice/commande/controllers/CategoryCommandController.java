@@ -17,6 +17,7 @@ import java.util.UUID;
 public class CategoryCommandController {
     @Autowired
     private CommandGateway commandGateway;
+
     @PostMapping("/add")
     public void addCategory(@RequestBody AddCategoryRequestDTO addCategoryRequestDTO){
         commandGateway.send(new AddCategoryCommand(
