@@ -12,7 +12,7 @@ public class CustomerEventHandler {
     private CustomerRepository customerRepository;
 
     @EventHandler
-    public void on(CustomerCretedEvent event){
+    public Customer on(CustomerCretedEvent event){
         Customer customer = Customer.builder()
                 .id(event.getIdCustomer())
                 .name(event.getName())
@@ -21,5 +21,6 @@ public class CustomerEventHandler {
                 .tele(event.getTele())
                 .build();
         customerRepository.save(customer);
+        return customer;
     }
 }

@@ -3,6 +3,7 @@ package net.aitoulahyan.customerservice.commande.aggregates;
 import net.aitoulahyan.customerservice.commande.commands.AddCustomerCommand;
 import net.aitoulahyan.customerservice.evens.CustomerCretedEvent;
 import org.axonframework.commandhandling.CommandHandler;
+import org.axonframework.eventsourcing.EventSourcingHandler;
 import org.axonframework.modelling.command.AggregateIdentifier;
 import org.axonframework.modelling.command.AggregateLifecycle;
 import org.axonframework.spring.stereotype.Aggregate;
@@ -15,7 +16,7 @@ public class CustomerAggregate {
     private String id;
 
     private String name ;
-    private String emal;
+    private String email;
     private String adresse;
     private String tele;
 
@@ -53,6 +54,14 @@ public class CustomerAggregate {
                 )
         );
 
+    }
+    @EventSourcingHandler
+    public void an(CustomerCretedEvent event){
+        this.id= event.getIdCustomer();
+        this.name= event.getName();
+        this.adresse= event.getAdresse();
+        this.email=event.getEmail();
+        this.tele= event.getTele();
     }
 
 }
