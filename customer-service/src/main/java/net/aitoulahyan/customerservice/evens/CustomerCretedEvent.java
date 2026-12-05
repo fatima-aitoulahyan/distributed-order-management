@@ -1,4 +1,4 @@
-package evens;
+package net.aitoulahyan.customerservice.evens;
 
 import lombok.AllArgsConstructor;
 import lombok.Getter;

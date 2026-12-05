@@ -1,4 +1,4 @@
-package query.entities;
+package net.aitoulahyan.customerservice.query.entities;
 
 import jakarta.persistence.Entity;
 import jakarta.persistence.GeneratedValue;

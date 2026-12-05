@@ -1,4 +1,4 @@
-package commande.commands;
+package net.aitoulahyan.customerservice.commande.commands;
 
 import lombok.AllArgsConstructor;
 import lombok.Getter;
@@ -9,7 +9,6 @@ public class AddCustomerCommand {
     //@TargetAggregateIdentifier indique à Axon que id contient l'identifiant de l'Aggregate concerné.
     @TargetAggregateIdentifier
     private String id;
-
 
     private String name;
     private String email;

@@ -1,7 +1,7 @@
-package commande.controllers;
+package net.aitoulahyan.customerservice.commande.controllers;
 
-import commande.commands.AddCustomerCommand;
-import commande.dtos.AddCustomerRequestDTO;
+import net.aitoulahyan.customerservice.commande.commands.AddCustomerCommand;
+import net.aitoulahyan.customerservice.commande.dtos.AddCustomerRequestDTO;
 import org.axonframework.commandhandling.gateway.CommandGateway;
 import org.axonframework.eventsourcing.eventstore.EventStore;
 import org.springframework.beans.factory.annotation.Autowired;

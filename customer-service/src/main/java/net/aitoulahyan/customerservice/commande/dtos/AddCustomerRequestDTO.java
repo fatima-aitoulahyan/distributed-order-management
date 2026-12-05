@@ -1,4 +1,4 @@
-package commande.dtos;
+package net.aitoulahyan.customerservice.commande.dtos;
 
 import lombok.Data;
 

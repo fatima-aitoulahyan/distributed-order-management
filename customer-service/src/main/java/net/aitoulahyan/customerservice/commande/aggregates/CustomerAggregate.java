@@ -1,7 +1,7 @@
-package commande.aggregates;
+package net.aitoulahyan.customerservice.commande.aggregates;
 
-import commande.commands.AddCustomerCommand;
-import evens.CustomerCretedEvent;
+import net.aitoulahyan.customerservice.commande.commands.AddCustomerCommand;
+import net.aitoulahyan.customerservice.evens.CustomerCretedEvent;
 import org.axonframework.commandhandling.CommandHandler;
 import org.axonframework.modelling.command.AggregateIdentifier;
 import org.axonframework.modelling.command.AggregateLifecycle;
@@ -44,7 +44,7 @@ public class CustomerAggregate {
 
         AggregateLifecycle.apply(
                 new CustomerCretedEvent(
-                        UUID.randomUUID().toString(),
+                        command.getId(),
                         command.getName(),
                         command.getEmail(),
                         command.getAdresse(),
