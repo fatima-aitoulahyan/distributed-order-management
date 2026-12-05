@@ -1,9 +1,13 @@
 package commande.aggregates;
 
 import commande.commands.AddCustomerCommand;
+import evens.CustomerCretedEvent;
 import org.axonframework.commandhandling.CommandHandler;
 import org.axonframework.modelling.command.AggregateIdentifier;
+import org.axonframework.modelling.command.AggregateLifecycle;
 import org.axonframework.spring.stereotype.Aggregate;
+
+import java.util.UUID;
 
 @Aggregate
 public class CustomerAggregate {
@@ -18,7 +22,36 @@ public class CustomerAggregate {
     public CustomerAggregate(){}
 
     @CommandHandler
-    public CustomerAggregate(AddCustomerCommand addCustomerCommand){
+    public CustomerAggregate(AddCustomerCommand command){
+        if (command.getId() == null || command.getTele().isBlank())
+            throw new IllegalArgumentException("ID obligatoire");
+
+        if (command.getName() == null ||
+                command.getName().isBlank() ||
+                command.getName().length() < 2 ||
+                command.getName().length() > 100)
+            throw new IllegalArgumentException("Nom invalide");
+
+        if (command.getEmail() == null ||
+                !command.getEmail().matches("^[\\w.+-]+@[\\w.-]+\\.[a-zA-Z]{2,}$"))
+            throw new IllegalArgumentException("Email invalide");
+
+        if (command.getAdresse() == null || command.getAdresse().isBlank())
+            throw new IllegalArgumentException("Adresse obligatoire");
+
+        if (command.getTele() == null || command.getTele().isBlank())
+            throw new IllegalArgumentException("Téléphone obligatoire");
+
+        AggregateLifecycle.apply(
+                new CustomerCretedEvent(
+                        UUID.randomUUID().toString(),
+                        command.getName(),
+                        command.getEmail(),
+                        command.getAdresse(),
+                        command.getTele()
+
+                )
+        );
 
     }
 
