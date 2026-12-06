@@ -5,6 +5,7 @@ import lombok.Getter;
 
 @Getter @AllArgsConstructor
 public class CategoryResponseDTO {
+    private String id;
     private String name;
     private String description;
 }

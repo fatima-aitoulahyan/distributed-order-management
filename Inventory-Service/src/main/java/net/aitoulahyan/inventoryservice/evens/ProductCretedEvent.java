@@ -13,6 +13,6 @@ public class ProductCretedEvent {
     private double price ;
     private Integer quantity ;
     private StatusProduct status ;
-    private Category category;
+    private String categoryId;
 
 }

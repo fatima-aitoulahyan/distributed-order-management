@@ -17,14 +17,23 @@ public class CategoryQueryHandler {
     private CategoryRepository categoryRepository;
 
     @QueryHandler
-    public List<Category> on(GetAllCategoryQuery query){
-        return categoryRepository.findAll();
+    public List<CategoryResponseDTO> on(GetAllCategoryQuery query) {
+
+        return categoryRepository.findAll()
+                .stream()
+                .map(category -> new CategoryResponseDTO(
+                        category.getId(),
+                        category.getName(),
+                        category.getDescription()
+                ))
+                .toList();
     }
 
     @QueryHandler
     public CategoryResponseDTO on(GetCategoryQuery query){
         Category category = categoryRepository.findById(query.getCategoryId()).orElseThrow();
         return new CategoryResponseDTO(
+                category.getId(),
                 category.getName(),
                 category.getDescription()
         );

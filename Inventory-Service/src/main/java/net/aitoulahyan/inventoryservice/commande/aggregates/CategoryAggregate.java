@@ -19,6 +19,9 @@ public class CategoryAggregate {
 
     @CommandHandler
     public CategoryAggregate(AddCategoryCommand command){
+        if (command.getName() == null || command.getName().isBlank()) {
+            throw new IllegalArgumentException("Category name must not be blank");
+        }
 
         AggregateLifecycle.apply(new CategoryCretedEvent(
                 command.getId(),

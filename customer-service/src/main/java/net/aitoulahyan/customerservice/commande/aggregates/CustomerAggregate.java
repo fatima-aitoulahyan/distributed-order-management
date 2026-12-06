@@ -43,6 +43,15 @@ public class CustomerAggregate {
         if (command.getTele() == null || command.getTele().isBlank())
             throw new IllegalArgumentException("Téléphone obligatoire");
 
+        System.out.println("===== COMMAND RECEIVED =====");
+        System.out.println("ID: " + command.getId());
+        System.out.println("Name: " + command.getName());
+
+        // Tes validations...
+
+        System.out.println("===== PUBLISHING EVENT =====");
+
+
         AggregateLifecycle.apply(
                 new CustomerCretedEvent(
                         command.getId(),
@@ -57,6 +66,10 @@ public class CustomerAggregate {
     }
     @EventSourcingHandler
     public void an(CustomerCretedEvent event){
+
+        System.out.println("===== EVENT APPLIED =====");
+        System.out.println("Customer ID: " + event.getIdCustomer());
+
         this.id= event.getIdCustomer();
         this.name= event.getName();
         this.adresse= event.getAdresse();

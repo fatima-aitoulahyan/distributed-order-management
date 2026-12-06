@@ -24,13 +24,22 @@ public class ProductAggregate {
     private double price ;
     private Integer quantity ;
     private StatusProduct status ;
-    private Category category;
+    private String categoryId;
 
     public ProductAggregate(){}
 
     @CommandHandler
     public ProductAggregate(AddProductCommand command){
 
+        if (command.getPrice() < 0) {
+            throw new IllegalArgumentException("Product price cannot be negative");
+        }
+        if (command.getQuantity() == null || command.getQuantity() < 0) {
+            throw new IllegalArgumentException("Product quantity cannot be negative");
+        }
+        if (command.getCategoryId() == null || command.getCategoryId().isBlank()) {
+            throw new IllegalArgumentException("Category ID is required");
+        }
         AggregateLifecycle.apply(
                 new ProductCretedEvent(
                         UUID.randomUUID().toString(),
@@ -38,7 +47,7 @@ public class ProductAggregate {
                         command.getPrice(),
                         command.getQuantity(),
                         command.getStatus(),
-                        command.getCategory()
+                        command.getCategoryId()
                 )
         );
     }
@@ -47,7 +56,7 @@ public class ProductAggregate {
     public void on(ProductCretedEvent event){
         this.id=event.getId();
         this.name=event.getName();
-        this.category=event.getCategory();
+        this.categoryId=event.getCategoryId();
         this.price= event.getPrice();
         this.status=event.getStatus();
         this.quantity= event.getQuantity();

@@ -11,6 +11,7 @@ import org.springframework.web.bind.annotation.RequestMapping;
 import org.springframework.web.bind.annotation.RestController;
 
 import java.util.UUID;
+import java.util.concurrent.CompletableFuture;
 
 @RestController
 @RequestMapping("/commands/customer")
@@ -21,16 +22,18 @@ public class CustomerCommandController {
     private EventStore eventStore;
 
     @PostMapping("/add")
-    public void addCustomer(@RequestBody AddCustomerRequestDTO addCustomerRequestDTO){
-        commandGateway.send(new AddCustomerCommand(
+    public CompletableFuture<Void> addCustomer(
+            @RequestBody AddCustomerRequestDTO request) {
+
+        AddCustomerCommand command = new AddCustomerCommand(
                 UUID.randomUUID().toString(),
-                addCustomerRequestDTO.getName(),
-                addCustomerRequestDTO.getEmail(),
-                addCustomerRequestDTO.getAdresse(),
-                addCustomerRequestDTO.getTele()
+                request.getName(),
+                request.getEmail(),
+                request.getAdresse(),
+                request.getTele()
+        );
 
-        ));
-
+        return commandGateway.send(command);
     }
 
 }

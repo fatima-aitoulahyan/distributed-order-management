@@ -13,13 +13,12 @@ public class CategoryEventHandler {
     private CategoryRepository categoryRepository;
 
     @EventHandler
-    public Category on(CategoryCretedEvent event){
+    public void on(CategoryCretedEvent event){
         Category category = Category.builder()
                 .id(event.getCategory_id())
                 .name(event.getName())
                 .description(event.getDescription())
                 .build();
         categoryRepository.save(category);
-        return category;
     }
 }
